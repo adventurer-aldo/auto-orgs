@@ -15,25 +15,33 @@ class Sunny
       raise "HTTP #{resp.code}: #{resp.body.to_s[0, 100]}"
     end
   end
-  
+
   # Variations to try per worker
   def self.user_variations(full_name, email)
-    parts = full_name.split(" ").map(&:strip)
-    local = email.split("@").first
-    base = local.split(".").first
+    parts = full_name.to_s.split.map { |p| p.strip.downcase }.reject(&:empty?)
+    local = email.to_s.split("@").first.to_s
+    base  = local.split(".").first.to_s
 
-    # Common patterns for institutional usernames
-    [
-      local,
-      base,
-      parts[0].downcase + parts[1].downcase,
-      parts[0][0].downcase + parts[1].downcase,
-      parts[0].downcase + parts[-1].downcase,
-      parts[0][0].downcase + parts[-1].downcase,
-      parts.map { |p| p[0].downcase }.join,
-      base + "2024"
-    ].uniq
+    first = parts.first
+    last  = parts.last
+    second = parts[1]
+
+    candidates = [local, base]
+
+    if first
+      candidates << first
+      candidates << first[0] + second if second
+      candidates << first + second if second
+      candidates << first + last if parts.size > 1
+      candidates << first[0] + last if parts.size > 1
+      candidates << parts.map { |p| p[0] }.join
+    end
+
+    candidates << "#{base}2024" unless base.empty?
+
+    candidates.reject { |c| c.nil? || c.empty? }.uniq
   end
+  
   BOT.command :scrape do |event, *args|
 
     # Check for attachment
