@@ -9,17 +9,25 @@ class Sunny
 
     attachment = event.message.attachments.first
 
-    # Download JSON
+    # Download JSON (follow redirects)
     begin
       uri = URI.parse(attachment.url)
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = true
-      resp = http.get(uri.path)
+      req = Net::HTTP::Get.new(uri.path)
+      resp = http.request(req)
+
+      # Follow redirect if needed
+      if [301, 302].include?(resp.code)
+        resp = http.get(resp["location"])
+      end
+
       workers = JSON.parse(resp.body)
     rescue => e
       event.channel.send("Failed to download/parse JSON: #{e.message}")
       return
     end
+
 
     # Config
     limit = -1          # -1 = all, otherwise max workers to try
