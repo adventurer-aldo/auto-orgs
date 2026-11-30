@@ -13,6 +13,8 @@ require "net/http"
 require 'require_all'
 require 'que/active_record/model'
 
+require 'uri'
+
 class QueJob < Que::ActiveRecord::Model
   def self.table_name_prefix
     "que_"
