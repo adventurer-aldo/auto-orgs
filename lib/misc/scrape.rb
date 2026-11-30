@@ -1,6 +1,6 @@
 class Sunny
 
-  def fetch_url(url, limit = 5)
+  def self.fetch_url(url, limit = 5)
     raise "Too many redirects" if limit == 0
 
     uri = URI.parse(url)
