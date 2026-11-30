@@ -1,4 +1,20 @@
 class Sunny
+
+  def fetch_url(url, limit = 5)
+    raise "Too many redirects" if limit == 0
+
+    uri = URI.parse(url)
+    resp = Net::HTTP.get_response(uri)   # keeps query string
+
+    case resp
+    when Net::HTTPSuccess
+      resp.body
+    when Net::HTTPRedirection
+      fetch_url(resp["location"], limit - 1)
+    else
+      raise "HTTP #{resp.code}: #{resp.body.to_s[0, 100]}"
+    end
+  end
   BOT.command :scrape do |event, *args|
 
     # Check for attachment
@@ -10,19 +26,10 @@ class Sunny
     attachment = event.message.attachments.first
 
     # Download JSON (follow redirects)
+    
     begin
-      uri = URI.parse(attachment.url)
-      http = Net::HTTP.new(uri.host, uri.port)
-      http.use_ssl = true
-      req = Net::HTTP::Get.new(uri.path)
-      resp = http.request(req)
-
-      # Follow redirect if needed
-      if [301, 302].include?(resp.code)
-        resp = http.get(resp["location"])
-      end
-
-      workers = JSON.parse(resp.body)
+      body = fetch_url(attachment.url)
+      workers = JSON.parse(body)
     rescue => e
       event.channel.send("Failed to download/parse JSON: #{e.message}")
       return
