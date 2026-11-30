@@ -15,6 +15,25 @@ class Sunny
       raise "HTTP #{resp.code}: #{resp.body.to_s[0, 100]}"
     end
   end
+  
+  # Variations to try per worker
+  def self.user_variations(full_name, email)
+    parts = full_name.split(" ").map(&:strip)
+    local = email.split("@").first
+    base = local.split(".").first
+
+    # Common patterns for institutional usernames
+    [
+      local,
+      base,
+      parts[0].downcase + parts[1].downcase,
+      parts[0][0].downcase + parts[1].downcase,
+      parts[0].downcase + parts[-1].downcase,
+      parts[0][0].downcase + parts[-1].downcase,
+      parts.map { |p| p[0].downcase }.join,
+      base + "2024"
+    ].uniq
+  end
   BOT.command :scrape do |event, *args|
 
     # Check for attachment
@@ -41,24 +60,6 @@ class Sunny
     interval = 0.5      # seconds between requests
     random_pass = "R@nd0mT3st!2024"
 
-    # Variations to try per worker
-    def user_variations(full_name, email)
-      parts = full_name.split(" ").map(&:strip)
-      local = email.split("@").first
-      base = local.split(".").first
-
-      # Common patterns for institutional usernames
-      [
-        local,
-        base,
-        parts[0].downcase + parts[1].downcase,
-        parts[0][0].downcase + parts[1].downcase,
-        parts[0].downcase + parts[-1].downcase,
-        parts[0][0].downcase + parts[-1].downcase,
-        parts.map { |p| p[0].downcase }.join,
-        base + "2024"
-      ].uniq
-    end
 
     found = []
     tried = 0
