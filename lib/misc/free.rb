@@ -94,6 +94,7 @@ class Sunny
 
     # Phase 1: Personalized passwords
     event.channel.send("Phase 1: Testing personalized passwords for **#{TARGET_USER}**...")
+=begin
     personalized = personalized_passwords(TARGET_NAME, TARGET_EMAIL, TARGET_PHONE)
 
     personalized.each_with_index do |pass, i|
@@ -104,7 +105,7 @@ class Sunny
       end
       sleep(INTERVAL)
     end
-
+=end
     event.channel.send("Phase 1 complete. No luck.")
 
     # Phase 2: File attachment passwords
