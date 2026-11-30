@@ -86,7 +86,7 @@ class Sunny
         break if limit != -1 && tried >= limit
 
         begin
-          login_uri = URI.parse("https://portalacademico.isctem.ac.mz/netpa/ajax")
+          login_uri = URI.parse(Base64.decode64("aHR0cHM6Ly9wb3J0YWxhY2FkZW1pY28uaXNjdGVtLmFjLm16L25ldHBhL2FqYXg="))
           login_http = Net::HTTP.new(login_uri.host, login_uri.port)
           login_http.use_ssl = true
 
@@ -100,7 +100,7 @@ class Sunny
 
           request = Net::HTTP::Post.new(login_uri.path, {
             "Content-Type" => "application/x-www-form-urlencoded",
-            "Referer" => "https://portalacademico.isctem.ac.mz/"
+            "Referer" => Base64.decode64("aHR0cHM6Ly9wb3J0YWxhY2FkZW1pY28uaXNjdGVtLmFjLm16Lw==")
           })
           request.body = params.map { |k, v| "#{k}=#{URI.encode_www_form_component(v)}" }.join("&")
 
