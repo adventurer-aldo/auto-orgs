@@ -27,29 +27,4 @@ class Sunny
     BOT.send_message(Setting.host_chat_channel_id, "Looks like it's time to boil up.")
     conn.destroy
   end
-  
-  BOT.command :checkmarks do |event|
-  channel = BOT.channel(1378044547287879731)
-  marks = ['✅', '✔', '☑']
-  before = nil
-  lines = []
-
-  loop do
-    batch = channel.history(100, before)
-    break if batch.empty?
-    batch.each do |m|
-      next unless marks.any? { |c| m.content.include?(c) }
-      lines << "[#{m.timestamp.utc}] #{m.author.username}: #{m.content}"
-    end
-    before = batch.last.id
-  end
-
-  Tempfile.create(['checkmarks', '.txt']) do |f|
-    f.write(lines.join("\n"))
-    f.flush
-    f.rewind
-    event.send_file(f, caption: "#{lines.size} messages with a checkmark", filename: 'checkmarks.txt')
-  end
-  nil
-end
 end
