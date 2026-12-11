@@ -15,6 +15,16 @@ require 'que/active_record/model'
 
 require 'uri'
 
+module DaveTransitionZeroFix
+  private
+
+  def track_pending_transition(transition_id, activate_pending_session: false)
+    super
+    handle_dave_execute_transition(transition_id) if transition_id.zero? && !@media_ready
+  end
+end
+Discordrb::Voice::VoiceWS.prepend(DaveTransitionZeroFix)
+
 class QueJob < Que::ActiveRecord::Model
   def self.table_name_prefix
     "que_"
