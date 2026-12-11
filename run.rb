@@ -37,7 +37,7 @@ end
 Dotenv.load
 
 class Sunny
-  BOT = Discordrb::Commands::CommandBot.new token: ENV['TOKEN'], prefix: '!', log_mode: :debug
+  BOT = Discordrb::Commands::CommandBot.new token: ENV['TOKEN'], prefix: '!'
 
   HTML_TO_PNG = URI("https://api.doppio.sh/v1/render/screenshot/sync")
   #S3 = Shrine::Storage::S3.new(

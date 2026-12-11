@@ -5,7 +5,7 @@ ruby "4.0.1"
 
 gem 'activerecord'
 
-gem 'discordrb', git: 'https://github.com/shardlab/discordrb.git', ref: 'refs/pull/453/head'
+gem 'discordrb', git: 'https://github.com/adventurer-aldo/discordrb.git', branch: 'alvivor'
 
 gem 'dotenv'
 
