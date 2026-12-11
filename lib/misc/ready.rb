@@ -1,6 +1,6 @@
 class Sunny
   BOT.ready do
-    BOT.send_message(Setting.host_chat_channel_id, '# <a:torch:1400359863393062952> Sunny, the hosting bot, is ready to go! <a:torch:1400359863393062952>')
+    BOT.send_message(Setting.host_chat_channel_id, '# <a:torch:1400359863393062952> Sunny, the singing bot, is ready to go! <a:torch:1400359863393062952>')
     BOT.game = 'Getting ready...'
   end
 
